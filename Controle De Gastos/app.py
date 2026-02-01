@@ -8,7 +8,7 @@ app = Flask(__name__)
 db = mysql.connector.connect(
     host="localhost",
     user="root",
-    password="Myxboxone1.",
+    password="*********.",
     database="conntrole_gastos"
 )
 
@@ -90,3 +90,4 @@ def excluir_gasto(id):
 
 if __name__ == "__main__":
     app.run(debug=True)
+
