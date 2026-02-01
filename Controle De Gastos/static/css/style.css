@@ -1,0 +1,117 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #121212;
+  color: #fff;
+  padding: 20px;
+}
+
+h1, h2 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+/* FORMULÁRIO */
+form {
+  background: #1e1e1e;
+  padding: 15px;
+  margin: 20px auto;
+  max-width: 800px;
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+}
+
+input, select, button {
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+}
+
+button {
+  background: #4caf50;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* SEÇÃO DOS GASTOS */
+.ano, .mes {
+  max-width: 800px;
+  margin: 10px auto;
+}
+
+/* BOTÕES */
+.ano-btn, .mes-btn {
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  background: #1e1e1e;
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 5px;
+}
+
+.ano-btn:hover, .mes-btn:hover {
+  background: #2a2a2a;
+}
+
+.ano-conteudo,
+.mes-conteudo {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.ano-conteudo.aberto,
+.mes-conteudo.aberto {
+  max-height: 2000px; /* grande o suficiente */
+}
+
+
+/* LISTA DE GASTOS */
+.mes-conteudo {
+  list-style: none;
+  padding-left: 15px;
+}
+
+.mes-conteudo li {
+  padding: 6px 0;
+  border-bottom: 1px solid #333;
+  font-size: 14px;
+}
+
+/* TOTAL DO MÊS */
+.mes-btn strong {
+  color: #4caf50;
+  float: right;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+  form, .ano, .mes {
+    max-width: 100%;
+  }
+
+  .mes-btn strong {
+    float: none;
+    display: block;
+    margin-top: 5px;
+  }
+}
+
+.btn-excluir {
+  color: #e57373;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.btn-excluir:hover {
+  color: #ef5350;
+}

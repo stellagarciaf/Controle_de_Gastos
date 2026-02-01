@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Controle de Gastos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h1>💸 Controle de Gastos</h1>
+
+<!-- FORMULÁRIO -->
+<form method="POST">
+  <input type="date" name="data" required>
+  <input type="number" step="0.01" name="valor" placeholder="Valor" required>
+
+  <select name="categoria" required>
+    {% for c in categorias %}
+      <option value="{{ c.id }}">{{ c.nome }}</option>
+    {% endfor %}
+  </select>
+
+  <input type="text" name="descricao" placeholder="Descrição">
+  <button type="submit">Adicionar</button>
+</form>
+
+<hr>
+
+<h2>📁 Gastos organizados</h2>
+
+{% for ano, meses in gastos_organizados.items() %}
+  <div class="ano">
+    <button class="ano-btn">📁 {{ ano }}</button>
+
+    <div class="ano-conteudo">
+      {% for mes, dados in meses.items() %}
+        <div class="mes">
+          <button class="mes-btn">
+            📂 {{ meses_nome[mes] }} —
+            <strong>R$ {{ "%.2f"|format(dados.total) }}</strong>
+          </button>
+
+          <ul class="mes-conteudo">
+            {% for gasto in dados.lista %}
+              <li class="gasto-item">
+                <span>
+                  {{ gasto.data }} —
+                  {{ gasto.categoria }} —
+                  R$ {{ "%.2f"|format(gasto.valor) }}
+                  {% if gasto.descricao %}
+                    ({{ gasto.descricao }})
+                  {% endif %}
+                </span>
+
+                <a href="/excluir/{{ gasto.id }}"
+                   onclick="return confirm('Deseja excluir este gasto?')"
+                   class="btn-excluir">
+                   🗑️
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% else %}
+  <p>Nenhum gasto cadastrado.</p>
+{% endfor %}
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
